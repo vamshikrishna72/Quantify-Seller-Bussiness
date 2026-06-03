@@ -1,0 +1,411 @@
+{
+  "users": [
+    {
+      "id": "admin-id-1111",
+      "name": "Admin Manager",
+      "email": "admin@platform.com",
+      "passwordHash": "$2b$10$SP5rcekGPEpKc.4tEL2chuhaPQHqGfwir6wN6Hwmtp6aQLVqT2/nO",
+      "role": "ADMIN",
+      "createdAt": "2026-06-03T04:20:00.000Z",
+      "updatedAt": "2026-06-03T04:20:00.000Z"
+    },
+    {
+      "id": "seller-id-2222",
+      "name": "Sarah Seller",
+      "email": "seller@platform.com",
+      "passwordHash": "$2b$10$TwYwzmlrLXO2yFgHEK.D3.O4e4TUZ2qKQYKTnOJIkKRAYOvAJwphe",
+      "role": "SELLER",
+      "createdAt": "2026-06-03T04:20:00.000Z",
+      "updatedAt": "2026-06-03T04:20:00.000Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-grains",
+      "name": "Grains & Pantry",
+      "slug": "grains-pantry",
+      "createdAt": "2026-06-03T04:20:00.000Z",
+      "updatedAt": "2026-06-03T04:20:00.000Z"
+    },
+    {
+      "id": "cat-liquids",
+      "name": "Liquids & Beverages",
+      "slug": "liquids-beverages",
+      "createdAt": "2026-06-03T04:20:00.000Z",
+      "updatedAt": "2026-06-03T04:20:00.000Z"
+    },
+    {
+      "id": "cat-hardware",
+      "name": "Hardware & Supplies",
+      "slug": "hardware-supplies",
+      "createdAt": "2026-06-03T04:20:00.000Z",
+      "updatedAt": "2026-06-03T04:20:00.000Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-rice",
+      "name": "Premium Basmati Rice",
+      "sku": "GRA-RICE-001",
+      "description": "Extra-long grain premium aged aromatic rice.",
+      "categoryId": "cat-grains",
+      "baseUnit": "G",
+      "pricePerBaseUnit": 0.06,
+      "stockQuantity": 498000,
+      "lowStockLimit": 50000,
+      "createdAt": "2026-06-03T04:20:00.000Z",
+      "updatedAt": "2026-06-03T05:22:01.620Z"
+    },
+    {
+      "id": "prod-olive-oil",
+      "name": "Extra Virgin Olive Oil",
+      "sku": "LIQ-OLIVE-001",
+      "description": "First cold pressed organic olive oil imported from Italy.",
+      "categoryId": "cat-liquids",
+      "baseUnit": "ML",
+      "pricePerBaseUnit": 0.8,
+      "stockQuantity": 4000,
+      "lowStockLimit": 10000,
+      "createdAt": "2026-06-03T04:20:00.000Z",
+      "updatedAt": "2026-06-03T05:22:01.619Z"
+    },
+    {
+      "id": "prod-detergent",
+      "name": "EcoClean Liquid Detergent",
+      "sku": "LIQ-DET-002",
+      "description": "Concentrated biodegradable laundry detergent.",
+      "categoryId": "cat-liquids",
+      "baseUnit": "ML",
+      "pricePerBaseUnit": 0.15,
+      "stockQuantity": 147000,
+      "lowStockLimit": 30000,
+      "createdAt": "2026-06-03T04:20:00.000Z",
+      "updatedAt": "2026-06-03T05:22:01.620Z"
+    },
+    {
+      "id": "prod-screws",
+      "name": "Stainless Steel Screws (M4)",
+      "sku": "HDW-SCREW-001",
+      "description": "Corrosion resistant self-tapping screws, 20mm length.",
+      "categoryId": "cat-hardware",
+      "baseUnit": "UNIT",
+      "pricePerBaseUnit": 5,
+      "stockQuantity": 119,
+      "lowStockLimit": 200,
+      "createdAt": "2026-06-03T04:20:00.000Z",
+      "updatedAt": "2026-06-03T05:22:01.620Z"
+    },
+    {
+      "id": "prod-boxes",
+      "name": "Medium Shipping Box",
+      "sku": "HDW-BOX-002",
+      "description": "Heavy duty double-walled cardboard shipping box 30x30x30cm.",
+      "categoryId": "cat-hardware",
+      "baseUnit": "UNIT",
+      "pricePerBaseUnit": 40,
+      "stockQuantity": 799,
+      "lowStockLimit": 150,
+      "createdAt": "2026-06-03T04:20:00.000Z",
+      "updatedAt": "2026-06-03T05:22:01.620Z"
+    }
+  ],
+  "inventoryLogs": [
+    {
+      "id": "log-rice",
+      "productId": "prod-rice",
+      "userId": "admin-id-1111",
+      "changeQuantity": 500000,
+      "type": "STOCK_IN",
+      "notes": "Initial stock intake from seed script",
+      "createdAt": "2026-06-03T04:20:00.000Z"
+    },
+    {
+      "id": "log-olive-oil",
+      "productId": "prod-olive-oil",
+      "userId": "admin-id-1111",
+      "changeQuantity": 5000,
+      "type": "STOCK_IN",
+      "notes": "Initial stock intake from seed script",
+      "createdAt": "2026-06-03T04:20:00.000Z"
+    },
+    {
+      "id": "log-detergent",
+      "productId": "prod-detergent",
+      "userId": "admin-id-1111",
+      "changeQuantity": 150000,
+      "type": "STOCK_IN",
+      "notes": "Initial stock intake from seed script",
+      "createdAt": "2026-06-03T04:20:00.000Z"
+    },
+    {
+      "id": "log-screws",
+      "productId": "prod-screws",
+      "userId": "admin-id-1111",
+      "changeQuantity": 120,
+      "type": "STOCK_IN",
+      "notes": "Initial stock intake from seed script",
+      "createdAt": "2026-06-03T04:20:00.000Z"
+    },
+    {
+      "id": "log-boxes",
+      "productId": "prod-boxes",
+      "userId": "admin-id-1111",
+      "changeQuantity": 800,
+      "type": "STOCK_IN",
+      "notes": "Initial stock intake from seed script",
+      "createdAt": "2026-06-03T04:20:00.000Z"
+    },
+    {
+      "id": "log-ug9fs7l",
+      "productId": "prod-olive-oil",
+      "userId": "seller-id-2222",
+      "changeQuantity": -1000,
+      "type": "SALE",
+      "notes": "Stock reduction from order #ord-v9dj",
+      "createdAt": "2026-06-03T04:44:38.497Z"
+    },
+    {
+      "id": "log-i4maqpr",
+      "productId": "prod-detergent",
+      "userId": "admin-id-1111",
+      "changeQuantity": -1000,
+      "type": "SALE",
+      "notes": "Stock reduction from order #ord-b3nf",
+      "createdAt": "2026-06-03T04:51:25.291Z"
+    },
+    {
+      "id": "log-rp9rskm",
+      "productId": "prod-rice",
+      "userId": "admin-id-1111",
+      "changeQuantity": -1000,
+      "type": "SALE",
+      "notes": "Stock reduction from order #ord-0kgo",
+      "createdAt": "2026-06-03T05:01:23.984Z"
+    },
+    {
+      "id": "log-rd4jy9b",
+      "productId": "prod-olive-oil",
+      "userId": "admin-id-1111",
+      "changeQuantity": -1000,
+      "type": "SALE",
+      "notes": "Stock reduction from order #ord-1oe1",
+      "createdAt": "2026-06-03T05:22:01.619Z"
+    },
+    {
+      "id": "log-k2w5uld",
+      "productId": "prod-boxes",
+      "userId": "admin-id-1111",
+      "changeQuantity": -1,
+      "type": "SALE",
+      "notes": "Stock reduction from order #ord-1oe1",
+      "createdAt": "2026-06-03T05:22:01.620Z"
+    },
+    {
+      "id": "log-vyeiii5",
+      "productId": "prod-detergent",
+      "userId": "admin-id-1111",
+      "changeQuantity": -2000,
+      "type": "SALE",
+      "notes": "Stock reduction from order #ord-1oe1",
+      "createdAt": "2026-06-03T05:22:01.620Z"
+    },
+    {
+      "id": "log-9okrk1m",
+      "productId": "prod-rice",
+      "userId": "admin-id-1111",
+      "changeQuantity": -1000,
+      "type": "SALE",
+      "notes": "Stock reduction from order #ord-1oe1",
+      "createdAt": "2026-06-03T05:22:01.620Z"
+    },
+    {
+      "id": "log-9ajpspj",
+      "productId": "prod-screws",
+      "userId": "admin-id-1111",
+      "changeQuantity": -1,
+      "type": "SALE",
+      "notes": "Stock reduction from order #ord-1oe1",
+      "createdAt": "2026-06-03T05:22:01.620Z"
+    }
+  ],
+  "quotations": [
+    {
+      "id": "quot-h6cdqfm",
+      "userId": "seller-id-2222",
+      "clientName": "vamshi",
+      "clientEmail": "vamshikande@gmail.com",
+      "status": "CONVERTED_TO_ORDER",
+      "totalAmount": 25,
+      "createdAt": "2026-06-03T04:44:23.457Z",
+      "updatedAt": "2026-06-03T04:44:38.497Z"
+    },
+    {
+      "id": "quot-m5sbknj",
+      "userId": "admin-id-1111",
+      "clientName": "joe",
+      "clientEmail": "joe@gmail.com",
+      "status": "CONVERTED_TO_ORDER",
+      "totalAmount": 60,
+      "createdAt": "2026-06-03T05:00:27.447Z",
+      "updatedAt": "2026-06-03T05:01:23.984Z"
+    }
+  ],
+  "quotationItems": [
+    {
+      "id": "qitem-b6u2a2g",
+      "quotationId": "quot-h6cdqfm",
+      "productId": "prod-olive-oil",
+      "enteredQuantity": 1,
+      "enteredUnit": "L",
+      "conversionFactor": 1000,
+      "convertedQuantity": 1000,
+      "pricePerBaseUnit": 0.025,
+      "calculatedAmount": 25
+    },
+    {
+      "id": "qitem-l8kcw8a",
+      "quotationId": "quot-m5sbknj",
+      "productId": "prod-rice",
+      "enteredQuantity": 1,
+      "enteredUnit": "kg",
+      "conversionFactor": 1000,
+      "convertedQuantity": 1000,
+      "pricePerBaseUnit": 0.06,
+      "calculatedAmount": 60
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-v9djyiw",
+      "userId": "seller-id-2222",
+      "clientName": "vamshi",
+      "clientEmail": "vamshikande@gmail.com",
+      "status": "PENDING",
+      "totalAmount": 25,
+      "quotationId": "quot-h6cdqfm",
+      "createdAt": "2026-06-03T04:44:38.496Z",
+      "updatedAt": "2026-06-03T04:44:38.496Z"
+    },
+    {
+      "id": "ord-b3nfsgj",
+      "userId": "admin-id-1111",
+      "clientName": "n,",
+      "clientEmail": "nk",
+      "status": "PENDING",
+      "totalAmount": 150,
+      "createdAt": "2026-06-03T04:51:25.291Z",
+      "updatedAt": "2026-06-03T04:51:25.291Z"
+    },
+    {
+      "id": "ord-0kgobmp",
+      "userId": "admin-id-1111",
+      "clientName": "joe",
+      "clientEmail": "joe@gmail.com",
+      "status": "PENDING",
+      "totalAmount": 60,
+      "quotationId": "quot-m5sbknj",
+      "createdAt": "2026-06-03T05:01:23.984Z",
+      "updatedAt": "2026-06-03T05:01:23.984Z"
+    },
+    {
+      "id": "ord-1oe1qg5",
+      "userId": "admin-id-1111",
+      "clientName": "hue",
+      "clientEmail": "hghgiu@gmail.com",
+      "status": "PENDING",
+      "totalAmount": 1205,
+      "createdAt": "2026-06-03T05:22:01.619Z",
+      "updatedAt": "2026-06-03T05:22:01.619Z"
+    }
+  ],
+  "orderItems": [
+    {
+      "id": "oitem-qgzocqp",
+      "orderId": "ord-v9djyiw",
+      "productId": "prod-olive-oil",
+      "enteredQuantity": 1,
+      "enteredUnit": "L",
+      "conversionFactor": 1000,
+      "convertedQuantity": 1000,
+      "pricePerBaseUnit": 0.025,
+      "calculatedAmount": 25
+    },
+    {
+      "id": "oitem-8kde69b",
+      "orderId": "ord-b3nfsgj",
+      "productId": "prod-detergent",
+      "enteredQuantity": 1,
+      "enteredUnit": "L",
+      "conversionFactor": 1000,
+      "convertedQuantity": 1000,
+      "pricePerBaseUnit": 0.15,
+      "calculatedAmount": 150
+    },
+    {
+      "id": "oitem-ilobi2i",
+      "orderId": "ord-0kgobmp",
+      "productId": "prod-rice",
+      "enteredQuantity": 1,
+      "enteredUnit": "kg",
+      "conversionFactor": 1000,
+      "convertedQuantity": 1000,
+      "pricePerBaseUnit": 0.06,
+      "calculatedAmount": 60
+    },
+    {
+      "id": "oitem-mnyogq0",
+      "orderId": "ord-1oe1qg5",
+      "productId": "prod-olive-oil",
+      "enteredQuantity": 1,
+      "enteredUnit": "L",
+      "conversionFactor": 1000,
+      "convertedQuantity": 1000,
+      "pricePerBaseUnit": 0.8,
+      "calculatedAmount": 800
+    },
+    {
+      "id": "oitem-hn9e5b3",
+      "orderId": "ord-1oe1qg5",
+      "productId": "prod-boxes",
+      "enteredQuantity": 1,
+      "enteredUnit": "unit",
+      "conversionFactor": 1,
+      "convertedQuantity": 1,
+      "pricePerBaseUnit": 40,
+      "calculatedAmount": 40
+    },
+    {
+      "id": "oitem-5gzmc9w",
+      "orderId": "ord-1oe1qg5",
+      "productId": "prod-detergent",
+      "enteredQuantity": 2,
+      "enteredUnit": "L",
+      "conversionFactor": 1000,
+      "convertedQuantity": 2000,
+      "pricePerBaseUnit": 0.15,
+      "calculatedAmount": 300
+    },
+    {
+      "id": "oitem-qoi9zbm",
+      "orderId": "ord-1oe1qg5",
+      "productId": "prod-rice",
+      "enteredQuantity": 1,
+      "enteredUnit": "kg",
+      "conversionFactor": 1000,
+      "convertedQuantity": 1000,
+      "pricePerBaseUnit": 0.06,
+      "calculatedAmount": 60
+    },
+    {
+      "id": "oitem-oc6bz1r",
+      "orderId": "ord-1oe1qg5",
+      "productId": "prod-screws",
+      "enteredQuantity": 1,
+      "enteredUnit": "unit",
+      "conversionFactor": 1,
+      "convertedQuantity": 1,
+      "pricePerBaseUnit": 5,
+      "calculatedAmount": 5
+    }
+  ]
+}
