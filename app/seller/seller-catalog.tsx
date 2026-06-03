@@ -11,6 +11,15 @@ import { Badge } from '@/components/ui/badge';
 import { Search, SlidersHorizontal, Scale, Droplet, Layers, HelpCircle, ArrowRight, ShoppingCart, Check, AlertCircle } from 'lucide-react';
 import { Decimal } from 'decimal.js';
 
+const getProductImage = (sku: string) => {
+  if (sku.includes('RICE')) return '/images/rice.png';
+  if (sku.includes('OLIVE')) return '/images/olive_oil.png';
+  if (sku.includes('DET')) return '/images/detergent.png';
+  if (sku.includes('SCREW')) return '/images/screws.png';
+  if (sku.includes('BOX')) return '/images/box.png';
+  return null;
+};
+
 interface Product {
   id: string;
   name: string;
@@ -246,26 +255,36 @@ export function SellerCatalog({ products, categories }: SellerCatalogProps) {
                 <div
                   key={p.id}
                   onClick={() => setSelectedProduct(p)}
-                  className={`group rounded-xl border p-4 transition-all duration-200 cursor-pointer text-left relative flex flex-col justify-between h-[180px] ${
+                  className={`group rounded-xl border p-4 transition-all duration-200 cursor-pointer text-left relative flex flex-col justify-between h-[215px] ${
                     isSelected
                       ? 'border-primary ring-1 ring-primary bg-primary/5 shadow-md shadow-indigo-500/5'
                       : 'border-border bg-card/60 hover:bg-card hover:border-border-muted hover:shadow-md'
                   }`}
                 >
                   <div>
-                    <div className="flex justify-between items-start gap-1">
-                      <h3 className="font-semibold text-sm leading-tight line-clamp-1 group-hover:text-primary transition-colors">
-                        {p.name}
-                      </h3>
-                      {p.baseUnit === 'G' && <Scale className="h-4 w-4 shrink-0 text-muted-foreground/60" />}
-                      {p.baseUnit === 'ML' && <Droplet className="h-4 w-4 shrink-0 text-muted-foreground/60" />}
-                      {p.baseUnit === 'UNIT' && <Layers className="h-4 w-4 shrink-0 text-muted-foreground/60" />}
+                    <div className="flex gap-3 items-start">
+                      {getProductImage(p.sku) && (
+                        <div className="w-14 h-14 rounded-lg overflow-hidden bg-muted border border-border/40 shrink-0 relative">
+                          <img 
+                            src={getProductImage(p.sku)!} 
+                            alt={p.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                          />
+                        </div>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex justify-between items-start gap-1">
+                          <h3 className="font-semibold text-sm leading-tight line-clamp-2 group-hover:text-primary transition-colors">
+                            {p.name}
+                          </h3>
+                        </div>
+                        <span className="text-[9px] font-mono text-muted-foreground uppercase">{p.sku}</span>
+                      </div>
                     </div>
-                    <span className="text-[10px] font-mono text-muted-foreground uppercase">{p.sku}</span>
-                    <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{p.description || 'No description provided.'}</p>
+                    <p className="text-xs text-muted-foreground mt-2 line-clamp-2">{p.description || 'No description provided.'}</p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-border/50 flex justify-between items-end">
+                  <div className="mt-3 pt-2.5 border-t border-border/50 flex justify-between items-end">
                     <div>
                       <span className="text-[10px] text-muted-foreground uppercase block font-medium">Base Price</span>
                       <span className="text-xs font-bold font-mono">
@@ -301,14 +320,25 @@ export function SellerCatalog({ products, categories }: SellerCatalogProps) {
           <Card className="border-border bg-card/60 backdrop-blur-md shadow-lg overflow-hidden">
             <CardHeader className="bg-muted/30 border-b border-border/60">
               <div className="flex justify-between items-start">
-                <div>
-                  <Badge variant="outline" className="mb-1 text-[9px] uppercase tracking-wider font-bold">
-                    {selectedProduct.category.name}
-                  </Badge>
-                  <CardTitle className="text-lg text-foreground font-bold">{selectedProduct.name}</CardTitle>
-                  <CardDescription className="text-xs font-mono">{selectedProduct.sku}</CardDescription>
+                <div className="flex gap-3 items-center">
+                  {getProductImage(selectedProduct.sku) && (
+                    <div className="w-12 h-12 rounded-lg overflow-hidden bg-muted border border-border/60 shrink-0 relative">
+                      <img 
+                        src={getProductImage(selectedProduct.sku)!} 
+                        alt={selectedProduct.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <div>
+                    <Badge variant="outline" className="mb-1 text-[9px] uppercase tracking-wider font-bold">
+                      {selectedProduct.category.name}
+                    </Badge>
+                    <CardTitle className="text-lg text-foreground font-bold leading-tight">{selectedProduct.name}</CardTitle>
+                    <CardDescription className="text-xs font-mono">{selectedProduct.sku}</CardDescription>
+                  </div>
                 </div>
-                <div className="flex flex-col items-end">
+                <div className="flex flex-col items-end shrink-0">
                   <span className="text-[10px] text-muted-foreground uppercase">Base Stock</span>
                   <span className="text-xs font-semibold font-mono">{getFormattedStock(selectedProduct)}</span>
                 </div>

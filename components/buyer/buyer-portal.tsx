@@ -28,6 +28,15 @@ import {
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 
+const getProductImage = (sku: string) => {
+  if (sku.includes('RICE')) return '/images/rice.png';
+  if (sku.includes('OLIVE')) return '/images/olive_oil.png';
+  if (sku.includes('DET')) return '/images/detergent.png';
+  if (sku.includes('SCREW')) return '/images/screws.png';
+  if (sku.includes('BOX')) return '/images/box.png';
+  return null;
+};
+
 interface Product {
   id: string;
   name: string;
@@ -427,17 +436,27 @@ export function BuyerPortal({ products, initialQuotations, initialOrders }: Buye
             {filteredProducts.map((p) => (
               <div 
                 key={p.id} 
-                className="rounded-xl border border-zinc-800 bg-card/60 p-4 text-left flex flex-col justify-between h-[150px]"
+                className="rounded-xl border border-zinc-800 bg-card/60 p-4 text-left flex flex-col justify-between h-[210px]"
               >
                 <div>
-                  <div className="flex justify-between items-start">
-                    <h3 className="font-semibold text-sm leading-tight text-white">{p.name}</h3>
-                    {p.baseUnit === 'G' && <Scale className="h-4 w-4 text-zinc-500" />}
-                    {p.baseUnit === 'ML' && <Droplet className="h-4 w-4 text-zinc-500" />}
-                    {p.baseUnit === 'UNIT' && <Layers className="h-4 w-4 text-zinc-500" />}
+                  <div className="flex gap-3 items-start">
+                    {getProductImage(p.sku) && (
+                      <div className="w-14 h-14 rounded-lg overflow-hidden bg-zinc-900 border border-zinc-850 shrink-0 relative">
+                        <img 
+                          src={getProductImage(p.sku)!} 
+                          alt={p.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-start">
+                        <h3 className="font-semibold text-sm leading-tight text-white line-clamp-2">{p.name}</h3>
+                      </div>
+                      <span className="text-[9px] font-mono text-zinc-500 uppercase">{p.sku}</span>
+                    </div>
                   </div>
-                  <span className="text-[9px] font-mono text-zinc-500 uppercase">{p.sku}</span>
-                  <p className="text-xs text-zinc-400 mt-1 line-clamp-2">{p.description || 'No description.'}</p>
+                  <p className="text-xs text-zinc-400 mt-2 line-clamp-2">{p.description || 'No description.'}</p>
                 </div>
 
                 <div className="mt-3 pt-2 border-t border-zinc-800/80 flex justify-between items-end">
