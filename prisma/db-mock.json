@@ -17,6 +17,15 @@
       "role": "SELLER",
       "createdAt": "2026-06-03T04:20:00.000Z",
       "updatedAt": "2026-06-03T04:20:00.000Z"
+    },
+    {
+      "id": "buyer-id-3333",
+      "name": "Babu Buyer",
+      "email": "buyer@platform.com",
+      "passwordHash": "$2b$10$64IlwkWzeCcLgq6164DhMuGfPsiojf/UD6t.Fb.cLA3rqMgMbdoFi",
+      "role": "BUYER",
+      "createdAt": "2026-06-03T04:20:00.000Z",
+      "updatedAt": "2026-06-03T04:20:00.000Z"
     }
   ],
   "categories": [

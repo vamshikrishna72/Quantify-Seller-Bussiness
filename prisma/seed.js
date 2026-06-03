@@ -41,7 +41,17 @@ async function main() {
     },
   });
 
-  console.log(`Created users: Admin (${admin.email}), Seller (${seller.email})`);
+  const buyerPasswordHash = await bcrypt.hash('buyerpassword', salt);
+  const buyer = await prisma.user.create({
+    data: {
+      name: 'Babu Buyer',
+      email: 'buyer@platform.com',
+      passwordHash: buyerPasswordHash,
+      role: 'BUYER',
+    },
+  });
+
+  console.log(`Created users: Admin (${admin.email}), Seller (${seller.email}), Buyer (${buyer.email})`);
 
   // 3. Seed Categories
   console.log('Seeding categories...');

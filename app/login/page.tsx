@@ -44,7 +44,7 @@ export default function LoginPage() {
         
         // Wait briefly for the cookie to propagate and redirect
         router.refresh();
-        const path = result.role === 'ADMIN' ? '/admin' : '/seller';
+        const path = result.role === 'ADMIN' ? '/admin' : result.role === 'SELLER' ? '/seller' : '/buyer';
         router.push(path);
       } else {
         setErrorMessage(result.error || 'Authentication failed.');
@@ -62,13 +62,16 @@ export default function LoginPage() {
   };
 
   // Demo autofill shortcut helpers
-  const fillCredentials = (role: 'ADMIN' | 'SELLER') => {
+  const fillCredentials = (role: 'ADMIN' | 'SELLER' | 'BUYER') => {
     if (role === 'ADMIN') {
       setEmail('admin@platform.com');
       setPassword('adminpassword');
-    } else {
+    } else if (role === 'SELLER') {
       setEmail('seller@platform.com');
       setPassword('sellerpassword');
+    } else {
+      setEmail('buyer@platform.com');
+      setPassword('buyerpassword');
     }
     setErrorMessage(null);
   };
@@ -162,22 +165,30 @@ export default function LoginPage() {
                     Demo Presets (One-Click)
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-3 gap-1.5">
                   <button
                     type="button"
                     onClick={() => fillCredentials('ADMIN')}
-                    className="flex flex-col items-center justify-center p-2 rounded-lg border border-zinc-800 bg-zinc-900/30 hover:bg-zinc-800/40 transition text-left cursor-pointer group"
+                    className="flex flex-col items-center justify-center p-2 rounded-lg border border-zinc-800 bg-zinc-900/30 hover:bg-zinc-800/40 transition text-center cursor-pointer group"
                   >
-                    <span className="text-xs font-semibold text-zinc-200 group-hover:text-indigo-400 transition">Admin Panel</span>
-                    <span className="text-[9px] text-zinc-500">Full management control</span>
+                    <span className="text-[10px] font-semibold text-zinc-200 group-hover:text-indigo-400 transition">Admin</span>
+                    <span className="text-[8px] text-zinc-500">Full control</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => fillCredentials('SELLER')}
-                    className="flex flex-col items-center justify-center p-2 rounded-lg border border-zinc-800 bg-zinc-900/30 hover:bg-zinc-800/40 transition text-left cursor-pointer group"
+                    className="flex flex-col items-center justify-center p-2 rounded-lg border border-zinc-800 bg-zinc-900/30 hover:bg-zinc-800/40 transition text-center cursor-pointer group"
                   >
-                    <span className="text-xs font-semibold text-zinc-200 group-hover:text-violet-400 transition">Seller / User</span>
-                    <span className="text-[9px] text-zinc-500">Checkout & Quotations</span>
+                    <span className="text-[10px] font-semibold text-zinc-200 group-hover:text-violet-400 transition">Seller</span>
+                    <span className="text-[8px] text-zinc-500">Checkout</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => fillCredentials('BUYER')}
+                    className="flex flex-col items-center justify-center p-2 rounded-lg border border-zinc-800 bg-zinc-900/30 hover:bg-zinc-800/40 transition text-center cursor-pointer group"
+                  >
+                    <span className="text-[10px] font-semibold text-zinc-200 group-hover:text-emerald-400 transition">Buyer</span>
+                    <span className="text-[8px] text-zinc-500">Client Portal</span>
                   </button>
                 </div>
               </div>

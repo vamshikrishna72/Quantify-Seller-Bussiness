@@ -8,7 +8,7 @@ const COOKIE_NAME = 'auth_token';
 export interface UserSession {
   id: string;
   email: string;
-  role: 'ADMIN' | 'SELLER';
+  role: 'ADMIN' | 'SELLER' | 'BUYER';
   name: string;
 }
 

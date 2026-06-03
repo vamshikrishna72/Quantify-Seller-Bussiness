@@ -902,5 +902,15 @@ export const dbService = {
       },
       recentOrders: orders.slice(0, 5),
     };
+  },
+
+  async getQuotationsByEmail(email: string) {
+    const quotes = await this.getQuotations();
+    return quotes.filter((q: any) => q.clientEmail.toLowerCase() === email.toLowerCase());
+  },
+
+  async getOrdersByEmail(email: string) {
+    const orders = await this.getOrders();
+    return orders.filter((o: any) => o.clientEmail.toLowerCase() === email.toLowerCase());
   }
 };

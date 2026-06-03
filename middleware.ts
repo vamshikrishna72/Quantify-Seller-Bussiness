@@ -85,11 +85,12 @@ export async function middleware(request: NextRequest) {
   // Route protection
   const isAdminRoute = pathname.startsWith('/admin');
   const isSellerRoute = pathname.startsWith('/seller');
+  const isBuyerRoute = pathname.startsWith('/buyer');
   const isLoginRoute = pathname.startsWith('/login');
 
   if (isLoginRoute) {
     if (session) {
-      const redirectUrl = session.role === 'ADMIN' ? '/admin' : '/seller';
+      const redirectUrl = session.role === 'ADMIN' ? '/admin' : session.role === 'SELLER' ? '/seller' : '/buyer';
       return NextResponse.redirect(new URL(redirectUrl, request.url));
     }
     return NextResponse.next();
@@ -100,8 +101,7 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(new URL('/login', request.url));
     }
     if (session.role !== 'ADMIN') {
-      // Forbidden, redirect to seller page if seller, or login
-      const redirectUrl = session.role === 'SELLER' ? '/seller' : '/login';
+      const redirectUrl = session.role === 'SELLER' ? '/seller' : session.role === 'BUYER' ? '/buyer' : '/login';
       return NextResponse.redirect(new URL(redirectUrl, request.url));
     }
     return NextResponse.next();
@@ -111,14 +111,28 @@ export async function middleware(request: NextRequest) {
     if (!session) {
       return NextResponse.redirect(new URL('/login', request.url));
     }
-    // Admins can access seller route, but sellers cannot access admin route
+    if (session.role !== 'SELLER' && session.role !== 'ADMIN') {
+      const redirectUrl = session.role === 'BUYER' ? '/buyer' : '/login';
+      return NextResponse.redirect(new URL(redirectUrl, request.url));
+    }
+    return NextResponse.next();
+  }
+
+  if (isBuyerRoute) {
+    if (!session) {
+      return NextResponse.redirect(new URL('/login', request.url));
+    }
+    if (session.role !== 'BUYER' && session.role !== 'ADMIN') {
+      const redirectUrl = session.role === 'SELLER' ? '/seller' : '/login';
+      return NextResponse.redirect(new URL(redirectUrl, request.url));
+    }
     return NextResponse.next();
   }
 
   // Home portal page redirect
   if (pathname === '/') {
     if (session) {
-      const redirectUrl = session.role === 'ADMIN' ? '/admin' : '/seller';
+      const redirectUrl = session.role === 'ADMIN' ? '/admin' : session.role === 'SELLER' ? '/seller' : '/buyer';
       return NextResponse.redirect(new URL(redirectUrl, request.url));
     } else {
       return NextResponse.redirect(new URL('/login', request.url));
